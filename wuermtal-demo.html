@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Würmtal Service — Mit Herz, Hand und Sachverstand</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --orange:#D4610A;--orange-light:#E8720F;--orange-pale:#FFF3E6;
+    --bg:#F8F6F2;--white:#FFFFFF;--ink:#1C1C1C;--muted:#6B6560;
+    --line:#E2DDD8;--dark:#2C2420;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--ink);font-family:'Source Sans 3',sans-serif;-webkit-font-smoothing:antialiased;font-size:16px;}
+  a{text-decoration:none;color:inherit;}
+  h1,h2,h3,h4{font-family:'Raleway',sans-serif;font-weight:700;line-height:1.15;}
+
+  /* ===== NAV ===== */
+  nav{background:var(--dark);padding:0 6vw;display:flex;justify-content:space-between;align-items:center;height:70px;position:sticky;top:0;z-index:100;}
+  .nav-logo{display:flex;align-items:center;gap:12px;}
+  .nav-logo-badge{width:38px;height:38px;background:var(--orange);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+  .nav-logo-badge svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .nav-brand{font-family:'Raleway',sans-serif;font-size:18px;font-weight:800;color:#fff;letter-spacing:-0.3px;}
+  .nav-brand span{color:var(--orange);}
+  .nav-links{display:flex;gap:28px;}
+  .nav-links a{font-size:14px;font-weight:600;color:rgba(255,255,255,0.75);transition:color 0.2s;}
+  .nav-links a:hover{color:#fff;}
+  .nav-cta{background:var(--orange);color:#fff;padding:9px 20px;border-radius:6px;font-size:14px;font-weight:700;font-family:'Source Sans 3',sans-serif;transition:background 0.2s;}
+  .nav-cta:hover{background:var(--orange-light);}
+  @media(max-width:760px){.nav-links{display:none;}}
+
+  /* ===== HERO ===== */
+  .hero{background:var(--dark);padding:72px 6vw 60px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);padding:6px 14px;border-radius:4px;font-size:12px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--orange);margin-bottom:20px;}
+  .hero h1{font-size:clamp(34px,4vw,52px);color:#fff;font-weight:800;letter-spacing:-0.5px;margin-bottom:16px;line-height:1.1;}
+  .hero h1 span{color:var(--orange);}
+  .hero-sub{font-size:17px;color:rgba(255,255,255,0.65);line-height:1.65;margin-bottom:32px;max-width:46ch;}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:6px;font-size:15px;font-weight:700;font-family:'Source Sans 3',sans-serif;cursor:pointer;border:none;transition:all 0.2s;}
+  .btn-primary{background:var(--orange);color:#fff;}
+  .btn-primary:hover{background:var(--orange-light);}
+  .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.3);}
+  .btn-outline:hover{border-color:#fff;}
+  .hero-trust{display:flex;gap:20px;flex-wrap:wrap;}
+  .trust-item{display:flex;align-items:center;gap:7px;font-size:13.5px;color:rgba(255,255,255,0.6);}
+  .trust-dot{width:6px;height:6px;border-radius:50%;background:var(--orange);flex-shrink:0;}
+
+  /* Hero Bild */
+  .hero-img-wrap{position:relative;}
+  .hero-img-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.4);}
+  .hero-img-top{height:200px;background:linear-gradient(135deg,#3D2B1F,#5C3D2E);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;}
+  .hero-img-top .icon-big{font-size:56px;}
+  .hero-img-top p{font-size:14px;color:rgba(255,255,255,0.7);font-weight:600;}
+  .hero-img-bottom{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);}
+  .hib-left h4{font-family:'Raleway',sans-serif;font-size:15px;font-weight:700;color:var(--ink);}
+  .hib-left p{font-size:12px;color:var(--muted);margin-top:3px;}
+  .hib-badge{background:var(--orange-pale);color:var(--orange);font-size:11px;font-weight:700;padding:4px 10px;border-radius:4px;border:1px solid rgba(212,97,10,0.2);}
+  .hero-badge-float{position:absolute;bottom:-14px;left:20px;background:#fff;border-radius:8px;padding:10px 16px;box-shadow:0 8px 24px rgba(0,0,0,0.15);display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;}
+  .hbf-icon{width:32px;height:32px;background:var(--orange-pale);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+
+  @media(max-width:860px){.hero{grid-template-columns:1fr;padding:60px 5vw 48px;gap:40px;}}
+
+  /* ===== DIENSTE BAR ===== */
+  .dienste-bar{background:var(--orange);padding:18px 6vw;display:flex;justify-content:center;gap:40px;flex-wrap:wrap;}
+  .db-item{display:flex;align-items:center;gap:8px;color:#fff;font-size:14px;font-weight:600;}
+  .db-item svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;flex-shrink:0;}
+
+  /* ===== LEISTUNGEN ===== */
+  .section{padding:7vh 6vw;}
+  .section-head{margin-bottom:44px;}
+  .section-head .s-tag{font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--orange);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+  .section-head .s-tag::before{content:"";width:24px;height:2px;background:var(--orange);}
+  .section-head h2{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-0.3px;margin-bottom:12px;}
+  .section-head p{font-size:15.5px;color:var(--muted);line-height:1.65;max-width:56ch;}
+
+  .leistungen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .l-card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:28px;transition:all 0.25s;}
+  .l-card:hover{border-color:var(--orange);box-shadow:0 8px 28px rgba(212,97,10,0.1);transform:translateY(-3px);}
+  .l-card-icon{width:48px;height:48px;background:var(--orange-pale);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;}
+  .l-card h3{font-family:'Raleway',sans-serif;font-size:18px;font-weight:700;margin-bottom:8px;color:var(--ink);}
+  .l-card p{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+  .l-list{list-style:none;display:flex;flex-direction:column;gap:6px;}
+  .l-list li{font-size:13.5px;color:var(--ink);display:flex;gap:8px;align-items:flex-start;line-height:1.4;}
+  .l-list li::before{content:"→";color:var(--orange);font-weight:700;flex-shrink:0;}
+  @media(max-width:900px){.leistungen-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:600px){.leistungen-grid{grid-template-columns:1fr;}}
+
+  /* ===== ÜBER UNS ===== */
+  .ueber-section{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:7vh 6vw;}
+  .ueber-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+  .ueber-visual{background:var(--dark);border-radius:12px;padding:40px;display:flex;flex-direction:column;gap:24px;}
+  .uv-stat{display:flex;align-items:center;gap:16px;}
+  .uv-stat .num{font-family:'Raleway',sans-serif;font-size:40px;font-weight:800;color:var(--orange);line-height:1;min-width:80px;}
+  .uv-stat .label{font-size:15px;color:rgba(255,255,255,0.75);line-height:1.4;}
+  .uv-divider{height:1px;background:rgba(255,255,255,0.08);}
+  .ueber-text .s-tag{font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--orange);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+  .ueber-text .s-tag::before{content:"";width:24px;height:2px;background:var(--orange);}
+  .ueber-text h2{font-size:clamp(24px,2.8vw,34px);font-weight:800;margin-bottom:16px;letter-spacing:-0.3px;}
+  .ueber-text p{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:14px;}
+  .ueber-checks{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+  .uc-item{display:flex;align-items:center;gap:10px;font-size:14.5px;font-weight:600;}
+  .uc-check{width:22px;height:22px;background:var(--orange-pale);border:1px solid rgba(212,97,10,0.2);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--orange);flex-shrink:0;}
+  @media(max-width:760px){.ueber-grid{grid-template-columns:1fr;}}
+
+  /* ===== KONTAKT ===== */
+  .kontakt-section{padding:7vh 6vw;background:var(--bg);}
+  .kontakt-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .kontakt-left h2{font-size:clamp(24px,3vw,34px);font-weight:800;margin-bottom:14px;letter-spacing:-0.3px;}
+  .kontakt-left p{font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:28px;}
+  .ki-item{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;}
+  .ki-icon{width:42px;height:42px;background:var(--orange-pale);border:1px solid rgba(212,97,10,0.15);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .ki-label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:3px;}
+  .ki-val{font-size:15px;font-weight:600;}
+  .kontakt-form{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:28px;}
+  .kontakt-form h3{font-family:'Raleway',sans-serif;font-size:19px;font-weight:700;margin-bottom:20px;}
+  .cf{margin-bottom:14px;}
+  .cf label{font-size:13px;font-weight:600;display:block;margin-bottom:5px;color:var(--ink);}
+  .cf input,.cf textarea,.cf select{width:100%;background:var(--bg);border:1.5px solid var(--line);border-radius:7px;padding:10px 13px;font-size:14px;font-family:'Source Sans 3',sans-serif;color:var(--ink);outline:none;transition:border-color 0.2s;}
+  .cf input:focus,.cf textarea:focus,.cf select:focus{border-color:var(--orange);}
+  .cf textarea{min-height:80px;resize:vertical;}
+  .cf-btn{width:100%;background:var(--orange);color:#fff;border:none;border-radius:7px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Source Sans 3',sans-serif;}
+  .cf-btn:hover{background:var(--orange-light);}
+  @media(max-width:760px){.kontakt-grid{grid-template-columns:1fr;}}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--dark);color:rgba(255,255,255,0.65);padding:28px 6vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  footer .fb{font-family:'Raleway',sans-serif;font-size:16px;font-weight:800;color:#fff;}
+  footer .fb span{color:var(--orange);}
+  footer .fl{display:flex;gap:16px;font-size:13px;}
+  footer .fl a{color:rgba(255,255,255,0.5);transition:color 0.2s;}
+  footer .fl a:hover{color:#fff;}
+  footer .fp{font-size:11px;color:rgba(255,255,255,0.25);}
+  footer .fp a{color:rgba(255,255,255,0.3);}
+
+  /* ===== CHAT WIDGET ===== */
+  #ws-bubble{position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 24px rgba(212,97,10,0.4);z-index:9999;transition:transform 0.2s ease;}
+  #ws-bubble:hover{transform:scale(1.08);}
+  #ws-bubble svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;}
+  .ws-ping{position:absolute;top:-2px;right:-2px;width:14px;height:14px;background:#22C55E;border-radius:50%;border:2px solid var(--dark);}
+
+  #ws-panel{position:fixed;bottom:90px;right:24px;width:350px;max-width:92vw;height:490px;max-height:78vh;background:#fff;border:1px solid var(--line);border-radius:12px;display:none;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,0.15);z-index:9998;overflow:hidden;}
+  #ws-panel.open{display:flex;}
+
+  .ws-head{background:var(--dark);padding:16px 18px;display:flex;justify-content:space-between;align-items:center;}
+  .wsh-left{display:flex;align-items:center;gap:10px;}
+  .wsh-av{width:36px;height:36px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-size:16px;}
+  .wsh-name{font-family:'Raleway',sans-serif;font-size:14px;font-weight:700;color:#fff;}
+  .wsh-status{font-size:11px;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:5px;margin-top:2px;}
+  .wsh-status::before{content:"";width:6px;height:6px;border-radius:50%;background:#22C55E;}
+  .ws-close{cursor:pointer;font-size:18px;color:rgba(255,255,255,0.6);background:none;border:none;}
+
+  .ws-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#F8F6F2;}
+  .ws-msg{max-width:85%;padding:10px 13px;font-size:13.5px;line-height:1.5;border-radius:12px;white-space:pre-wrap;}
+  .ws-msg.bot{background:#fff;color:var(--ink);align-self:flex-start;border:1px solid var(--line);border-bottom-left-radius:3px;}
+  .ws-msg.user{background:var(--orange);color:#fff;font-weight:500;align-self:flex-end;border-bottom-right-radius:3px;}
+  .ws-msg.typing{color:var(--muted);font-style:italic;background:#fff;border:1px solid var(--line);align-self:flex-start;}
+
+  .ws-chips{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px;background:#F8F6F2;border-top:1px solid var(--line);}
+  .ws-chip{font-size:12px;padding:5px 11px;border-radius:20px;border:1.5px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;font-family:'Source Sans 3',sans-serif;transition:all 0.15s;}
+  .ws-chip:hover{border-color:var(--orange);color:var(--orange);}
+
+  .ws-input{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line);background:#fff;}
+  .ws-input input{flex:1;background:var(--bg);border:1.5px solid var(--line);border-radius:20px;padding:9px 14px;font-size:13.5px;font-family:'Source Sans 3',sans-serif;color:var(--ink);outline:none;}
+  .ws-input input:focus{border-color:var(--orange);}
+  .ws-input input::placeholder{color:var(--muted);}
+  .ws-input button{background:var(--orange);color:#fff;border:none;border-radius:20px;padding:0 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Source Sans 3',sans-serif;}
+  .ws-input button:disabled{opacity:0.5;}
+  .ws-powered{text-align:center;padding:5px;font-size:10px;color:#ccc;background:#fff;border-top:1px solid var(--line);}
+  .ws-powered a{color:var(--orange);text-decoration:none;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-badge">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <div class="nav-brand">Würmtal<span>Service</span></div>
+  </div>
+  <div class="nav-links">
+    <a href="#leistungen">Leistungen</a>
+    <a href="#ueber">Über uns</a>
+    <a href="#kontakt">Kontakt</a>
+  </div>
+  <a href="#kontakt" class="nav-cta">Angebot anfragen</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-tag">🏠 Hausmeisterservice · Region München</div>
+    <h1>Mit Herz, Hand<br>und <span>Sachverstand.</span></h1>
+    <p class="hero-sub">Ihr zuverlässiger Partner für Haus, Garten und Liegenschaften — für Privat- und Geschäftskunden in der Region München.</p>
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn btn-primary">📋 Kostenloses Angebot</a>
+      <a href="#leistungen" class="btn btn-outline">Leistungen ansehen</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><div class="trust-dot"></div>Über 10 Jahre Erfahrung</div>
+      <div class="trust-item"><div class="trust-dot"></div>Zuverlässig & diskret</div>
+      <div class="trust-item"><div class="trust-dot"></div>Privat & Gewerbe</div>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <div class="hero-img-card">
+      <div class="hero-img-top">
+        <div class="icon-big">🚜</div>
+        <p>Moderner Fuhrpark · Professionelles Team</p>
+      </div>
+      <div class="hero-img-bottom">
+        <div class="hib-left">
+          <h4>Würmtal Service</h4>
+          <p>Einsatzbereit im gesamten Würmtal</p>
+        </div>
+        <div class="hib-badge">✓ Verfügbar</div>
+      </div>
+    </div>
+    <div class="hero-badge-float">
+      <div class="hbf-icon">🤖</div>
+      <span>KI-Assistent antwortet sofort</span>
+    </div>
+  </div>
+</div>
+
+<!-- DIENSTE BAR -->
+<div class="dienste-bar">
+  <div class="db-item">
+    <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Gartenpflege
+  </div>
+  <div class="db-item">
+    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Winterdienst
+  </div>
+  <div class="db-item">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+    Hausmeisterdienste
+  </div>
+  <div class="db-item">
+    <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+    Gewerbeobjekte
+  </div>
+  <div class="db-item">
+    <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    Betreutes Wohnen
+  </div>
+</div>
+
+<!-- LEISTUNGEN -->
+<div class="section" id="leistungen">
+  <div class="section-head">
+    <div class="s-tag">Unsere Leistungen</div>
+    <h2>Was wir für Sie tun.</h2>
+    <p>Ob Privathaushalt oder großes Gewerbeobjekt — wir kümmern uns zuverlässig und fachmännisch.</p>
+  </div>
+  <div class="leistungen-grid">
+    <div class="l-card">
+      <div class="l-card-icon">🌿</div>
+      <h3>Garten & Grünpflege</h3>
+      <p>Professionelle Pflege Ihres Gartens das ganze Jahr über.</p>
+      <ul class="l-list">
+        <li>Rasenmähen & Kantenschnitt</li>
+        <li>Heckenschnitt & Formschnitt</li>
+        <li>Beet- und Strauchpflege</li>
+        <li>Laubrechen & Entsorgung</li>
+        <li>Bewässerungsanlagen</li>
+      </ul>
+    </div>
+    <div class="l-card">
+      <div class="l-card-icon">❄️</div>
+      <h3>Winterdienst</h3>
+      <p>Zuverlässige Schneeräumung und Streudienste — auch an Wochenenden.</p>
+      <ul class="l-list">
+        <li>Schneeräumung Einfahrten & Wege</li>
+        <li>Streudienst mit abstumpfendem Material</li>
+        <li>Dachlawinen-Sicherung</li>
+        <li>Dauerauftrag & Bereitschaft</li>
+        <li>Gewerbliche Liegenschaften</li>
+      </ul>
+    </div>
+    <div class="l-card">
+      <div class="l-card-icon">🔧</div>
+      <h3>Hausmeisterdienste</h3>
+      <p>Alles rund ums Haus — schnell und unkompliziert erledigt.</p>
+      <ul class="l-list">
+        <li>Kleinreparaturen & Wartung</li>
+        <li>Treppenhausreinigung</li>
+        <li>Mülltonnen & Entsorgung</li>
+        <li>Beleuchtungskontrolle</li>
+        <li>Notfalleinsätze</li>
+      </ul>
+    </div>
+    <div class="l-card">
+      <div class="l-card-icon">🏢</div>
+      <h3>Gewerbeobjekte & WEG</h3>
+      <p>Professionelle Betreuung für Liegenschaften, Wohnanlagen und Industrieobjekte.</p>
+      <ul class="l-list">
+        <li>WEG- und Liegenschaftspflege</li>
+        <li>Regelmäßige Wartungsverträge</li>
+        <li>Wohnanlagen & Mehrfamilienhäuser</li>
+        <li>Industrielle Objekte</li>
+        <li>Dokumentation & Reporting</li>
+      </ul>
+    </div>
+    <div class="l-card">
+      <div class="l-card-icon">🏠</div>
+      <h3>Privatkunden</h3>
+      <p>Persönliche Unterstützung für Ihren Haushalt — zuverlässig und diskret.</p>
+      <ul class="l-list">
+        <li>Haus- und Wohnungsreinigung</li>
+        <li>Einkaufs- & Erledigungsservice</li>
+        <li>Betreutes Wohnen zuhause</li>
+        <li>Seniorenbetreuung</li>
+        <li>Regelmäßige Hausbesuche</li>
+      </ul>
+    </div>
+    <div class="l-card">
+      <div class="l-card-icon">🚛</div>
+      <h3>Sonderleistungen</h3>
+      <p>Spezialaufgaben mit modernem Fuhrpark und Fachkenntnis.</p>
+      <ul class="l-list">
+        <li>Baumfällarbeiten & Rodung</li>
+        <li>Erdarbeiten & Transporte</li>
+        <li>Kieslieferung & Auffüllung</li>
+        <li>Containerstellplatz-Pflege</li>
+        <li>Auf Anfrage: individuelle Projekte</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ÜBER UNS -->
+<div class="ueber-section" id="ueber">
+  <div class="ueber-grid">
+    <div class="ueber-visual">
+      <div class="uv-stat"><div class="num">10+</div><div class="label">Jahre Erfahrung im Würmtal</div></div>
+      <div class="uv-divider"></div>
+      <div class="uv-stat"><div class="num">500+</div><div class="label">Zufriedene Privat- & Gewerbekunden</div></div>
+      <div class="uv-divider"></div>
+      <div class="uv-stat"><div class="num">24/7</div><div class="label">Erreichbar — auch im Notfall</div></div>
+      <div class="uv-divider"></div>
+      <div class="uv-stat"><div class="num">100%</div><div class="label">Zuverlässig & versichert</div></div>
+    </div>
+    <div class="ueber-text">
+      <div class="s-tag">Über uns</div>
+      <h2>Seit über 10 Jahren im Würmtal zuhause.</h2>
+      <p>Würmtal Service steht für handwerkliche Zuverlässigkeit und persönlichen Einsatz. Mit modernem Fuhrpark und einem erfahrenen Team übernehmen wir Aufgaben, die Zeit, Können und Vertrauen erfordern.</p>
+      <p>Von der einmaligen Gartenpflege bis zum Jahresbetreuungsvertrag — wir finden die Lösung die zu Ihnen passt.</p>
+      <div class="ueber-checks">
+        <div class="uc-item"><div class="uc-check">✓</div>Voll versichert & gewerblich zugelassen</div>
+        <div class="uc-item"><div class="uc-check">✓</div>Fester Ansprechpartner für Sie</div>
+        <div class="uc-item"><div class="uc-check">✓</div>Faire Preise & transparente Abrechnung</div>
+        <div class="uc-item"><div class="uc-check">✓</div>Schnelle Reaktionszeit auch im Notfall</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KONTAKT -->
+<div class="kontakt-section" id="kontakt">
+  <div class="section-head">
+    <div class="s-tag">Kontakt</div>
+    <h2>Angebot anfragen.</h2>
+    <p>Wir melden uns innerhalb von 24 Stunden — oder nutzen Sie unseren KI-Assistenten unten rechts für sofortige Antworten.</p>
+  </div>
+  <div class="kontakt-grid">
+    <div class="kontakt-left">
+      <div class="ki-item"><div class="ki-icon">📍</div><div><div class="ki-label">Einsatzgebiet</div><div class="ki-val">Würmtal · Region München</div></div></div>
+      <div class="ki-item"><div class="ki-icon">⏰</div><div><div class="ki-label">Erreichbarkeit</div><div class="ki-val">Mo–Fr 8:00–18:00 Uhr<br><span style="color:var(--orange);font-size:13px;">🤖 KI-Assistent: 24/7 verfügbar</span></div></div></div>
+      <div class="ki-item"><div class="ki-icon">💬</div><div><div class="ki-label">Sofortige Antwort</div><div class="ki-val">Chat-Assistent unten rechts →</div></div></div>
+    </div>
+    <div class="kontakt-form">
+      <h3>Nachricht senden</h3>
+      <div class="cf"><label>Ihr Name</label><input type="text" placeholder="Vor- und Nachname"></div>
+      <div class="cf"><label>Telefon oder E-Mail</label><input type="text" placeholder="Wie erreichen wir Sie?"></div>
+      <div class="cf"><label>Leistung</label>
+        <select>
+          <option>Gartenpflege</option>
+          <option>Winterdienst</option>
+          <option>Hausmeisterdienste</option>
+          <option>Gewerbeobjekt / WEG</option>
+          <option>Betreutes Wohnen</option>
+          <option>Sonderleistung / Sonstiges</option>
+        </select>
+      </div>
+      <div class="cf"><label>Ihre Nachricht</label><textarea placeholder="Was kann Würmtal Service für Sie tun?"></textarea></div>
+      <button class="cf-btn" onclick="alert('Demo — in der echten Version wird Ihre Anfrage direkt gesendet!')">Anfrage senden →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="fb">Würmtal<span>Service</span></div>
+    <div class="fp">Mit Herz, Hand und Sachverstand · powered by <a href="https://flinq.info" target="_blank">Flinq</a></div>
+  </div>
+  <div class="fl">
+    <a href="#">Impressum</a>
+    <a href="#">Datenschutz</a>
+    <a href="#">Kontakt</a>
+  </div>
+</footer>
+
+<!-- CHAT WIDGET -->
+<div id="ws-bubble" onclick="wsToggle()">
+  <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+  <div class="ws-ping"></div>
+</div>
+
+<div id="ws-panel">
+  <div class="ws-head">
+    <div class="wsh-left">
+      <div class="wsh-av">🏠</div>
+      <div>
+        <div class="wsh-name">Würmtal Service</div>
+        <div class="wsh-status">Jetzt online</div>
+      </div>
+    </div>
+    <button class="ws-close" onclick="wsToggle()">✕</button>
+  </div>
+  <div class="ws-body" id="ws-body"></div>
+  <div class="ws-chips" id="ws-chips">
+    <div class="ws-chip" onclick="wsSend('Was kostet die Rasenpflege?')">Rasenpflege?</div>
+    <div class="ws-chip" onclick="wsSend('Macht ihr Winterdienst?')">Winterdienst?</div>
+    <div class="ws-chip" onclick="wsSend('Ich möchte ein Angebot')">Angebot</div>
+    <div class="ws-chip" onclick="wsSend('Termin vereinbaren')">Termin</div>
+  </div>
+  <div class="ws-input">
+    <input type="text" id="ws-input" placeholder="Ihre Frage…" onkeydown="if(event.key==='Enter')wsSendMsg()">
+    <button id="ws-btn" onclick="wsSendMsg()">Senden</button>
+  </div>
+  <div class="ws-powered">powered by <a href="https://flinq.info" target="_blank">Flinq</a></div>
+</div>
+
+<script>
+const KB = [
+  { k:['hallo','hi','hey','guten'], a:'Guten Tag! 😊 Ich bin der Assistent von Würmtal Service.\n\nIch beantworte Ihre Fragen zu Leistungen und Preisen und helfe gerne bei der Terminvereinbarung. Wie kann ich Ihnen helfen?' },
+  { k:['rasen','garten','grün','mähen','heck','schnitt','blatt','laub'], a:'Unsere Gartenleistungen:\n\n🌿 Rasenmähen & Kantenschnitt\n🌿 Heckenschnitt & Formschnitt\n🌿 Beet- und Strauchpflege\n🌿 Laubrechen & Entsorgung\n\nPreise ab 45 €/Std. — für ein genaues Angebot: Wie groß ist Ihr Grundstück?' },
+  { k:['winter','schnee','räumen','streuen','eis','frost'], a:'Winterdienst bieten wir für Privat und Gewerbe:\n\n❄️ Schneeräumung Einfahrten & Gehwege\n❄️ Streudienst\n❄️ Dauerauftrag möglich\n❄️ Bereitschaft auch am Wochenende\n\nAb 35 €/Einsatz. Dauervertrag auf Anfrage.' },
+  { k:['hausmeister','reparatur','wartung','reinigung','treppe'], a:'Unsere Hausmeisterdienste:\n\n🔧 Kleinreparaturen & Wartung\n🔧 Treppenhausreinigung\n🔧 Mülltonnen bereitstellen\n🔧 Beleuchtungskontrolle\n🔧 Notfalleinsätze\n\nAuch als Dauerbetreuung für Ihre Immobilie. Interesse?' },
+  { k:['betreut','senior','zuhause','hilfe','pflege'], a:'Betreutes Wohnen zuhause:\n\n🏠 Einkaufs- & Erledigungsservice\n🏠 Alltagshilfen\n🏠 Regelmäßige Besuche\n🏠 Gartenarbeiten\n\nZuverlässig und diskret. Gerne vereinbare ich einen persönlichen Beratungstermin für Sie.' },
+  { k:['weg','wohnanlage','liegenschaft','gewerbe','immobilie','verwaltet'], a:'Für Gewerbeobjekte und Verwaltungen:\n\n🏢 Regelmäßige Wartungsverträge\n🏢 Grünpflege für Wohnanlagen\n🏢 Winterdienst für Liegenschaften\n🏢 WEG-Betreuung\n🏢 Dokumentation & Reporting\n\nFür ein Angebot: Wie viele Einheiten hat das Objekt?' },
+  { k:['preis','kostet','kosten','wie viel','angebot'], a:'Unsere Preise richten sich nach Leistung und Umfang:\n\n🌿 Gartenpflege: ab 45 €/Std.\n❄️ Winterdienst: ab 35 €/Einsatz\n🔧 Hausmeister: auf Anfrage\n🏢 Gewerbe: Pauschalvertrag\n\nFür ein genaues Angebot brauchen wir Details zu Ihrem Objekt.' },
+  { k:['termin','besichtigung','wann','buchen','vereinbaren'], a:'Gerne vereinbare ich einen Termin! 📅\n\nBitte nennen Sie:\n• Gewünschte Leistung\n• Bevorzugter Termin\n• Ihre Kontaktdaten\n\nOder nutzen Sie das Kontaktformular oben auf der Seite.' },
+  { k:['öffnung','erreichbar','wann','zeiten'], a:'Erreichbarkeit:\n\nMo–Fr: 8:00–18:00 Uhr\n\nIch (der KI-Assistent) bin rund um die Uhr für Sie da — auch abends und am Wochenende!' },
+];
+
+function getAnswer(text) {
+  const q = text.toLowerCase();
+  for (const e of KB) { if (e.k.some(k => q.includes(k))) return e.a; }
+  return 'Vielen Dank für Ihre Anfrage! Für eine genaue Antwort empfehle ich das Kontaktformular oben oder einen direkten Anruf. Ich leite Ihre Anfrage gerne weiter.';
+}
+
+let open = false;
+function wsToggle() {
+  open = !open;
+  document.getElementById('ws-panel').classList.toggle('open', open);
+  if (open && !document.getElementById('ws-body').children.length) {
+    addMsg('bot', 'Guten Tag! 😊 Willkommen bei Würmtal Service.\n\nIch beantworte Ihre Fragen zu Leistungen und Preisen und helfe bei der Terminvereinbarung. Was kann ich für Sie tun?');
+  }
+}
+function addMsg(r, t) {
+  const b = document.getElementById('ws-body');
+  const d = document.createElement('div');
+  d.className = 'ws-msg ' + r; d.textContent = t;
+  b.appendChild(d); b.scrollTop = b.scrollHeight;
+}
+function wsSend(t) { document.getElementById('ws-input').value = t; wsSendMsg(); }
+function wsSendMsg() {
+  const i = document.getElementById('ws-input');
+  const t = i.value.trim(); if (!t) return;
+  i.value = '';
+  document.getElementById('ws-chips').style.display = 'none';
+  addMsg('user', t);
+  document.getElementById('ws-btn').disabled = true;
+  const ty = document.createElement('div');
+  ty.className = 'ws-msg typing'; ty.textContent = 'schreibt…';
+  document.getElementById('ws-body').appendChild(ty);
+  document.getElementById('ws-body').scrollTop = 9999;
+  setTimeout(() => { ty.remove(); addMsg('bot', getAnswer(t)); document.getElementById('ws-btn').disabled = false; }, 600);
+}
+</script>
+</body>
+</html>
